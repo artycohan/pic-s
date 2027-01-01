@@ -1,0 +1,29 @@
+name: Cleanup telegram uploads
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Remove uploaded files from src/assets/telegram
+        run: |
+          set -e
+          if [ -d src/assets/telegram ] && [ -n "$(ls -A src/assets/telegram)" ]; then
+            git rm -r --quiet src/assets/telegram
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: daily cleanup of telegram uploads'
+            git push
+          else
+            echo 'Nothing to clean'
+          fi
