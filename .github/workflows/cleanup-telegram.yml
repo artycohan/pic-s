@@ -1,4 +1,4 @@
-15 7name: Cleanup telegram uploads
+name: Cleanup telegram uploads
 
 on:
   schedule:
