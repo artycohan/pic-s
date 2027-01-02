@@ -1,8 +1,8 @@
-name: Cleanup telegram uploads
+15 7name: Cleanup telegram uploads
 
 on:
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '15 7 * * *'
   workflow_dispatch:
 
 permissions:
